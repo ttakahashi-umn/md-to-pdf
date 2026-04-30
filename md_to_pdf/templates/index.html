@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Markdown → PDF</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 36rem; margin: 2rem auto; padding: 0 1rem; }
+    h1 { font-size: 1.35rem; font-weight: 600; }
+    p { color: #555; font-size: 0.95rem; }
+    .card { border: 1px solid #ccc; border-radius: 8px; padding: 1.25rem; margin-top: 1rem; }
+    .messages { list-style: none; padding: 0; margin: 0 0 1rem; }
+    .messages li { background: #fee; color: #800; padding: 0.5rem 0.75rem; border-radius: 6px; margin-bottom: 0.5rem; }
+    button { background: #222; color: #fff; border: none; padding: 0.55rem 1.1rem; border-radius: 6px; cursor: pointer; font-size: 1rem; }
+    button:hover { opacity: 0.92; }
+    input[type=file] { margin: 0.75rem 0; max-width: 100%; }
+    code { font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <h1>Markdown を PDF に変換</h1>
+  <p>
+    <code>.md</code> などの Markdown を送ると 1 件の PDF をダウンロードできます。
+    <code>.zip</code> を送ると、ZIP を展開してサブフォルダも含めて再帰的に走査し、見つかった Markdown ごとに PDF を生成し、それらをまとめた ZIP（<code>_pdfs.zip</code>）を返します。
+    コードフェンスで <code>mermaid</code> と書いた図は PDF 内で描画されます。
+  </p>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <ul class="messages">
+        {% for m in messages %}<li>{{ m }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <div class="card">
+    <form method="post" action="{{ url_for('convert') }}" enctype="multipart/form-data">
+      <label for="file">Markdown または ZIP</label><br/>
+      <input id="file" name="file" type="file" accept=".md,.markdown,.mdown,.mkd,.zip,text/markdown,application/zip" required/>
+      <div><button type="submit">PDF を生成</button></div>
+    </form>
+  </div>
+</body>
+</html>
