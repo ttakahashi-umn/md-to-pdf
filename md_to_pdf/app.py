@@ -14,7 +14,7 @@ from md_to_pdf.zip_bundle import ZipBundleError, zip_markdowns_to_pdf_archive
 
 _PKG = Path(__file__).resolve().parent
 
-_ALLOWED_SUFFIX = frozenset({".md", ".markdown", ".mdown", ".mkd"})
+_ALLOWED_SUFFIX = frozenset({".md"})
 
 
 def create_app(test_config: dict | None = None) -> Flask:

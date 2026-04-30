@@ -7,7 +7,7 @@ from pathlib import Path
 
 from md_to_pdf.render import markdown_to_pdf
 
-_MARKDOWN_SUFFIX = frozenset({".md", ".markdown", ".mdown", ".mkd"})
+_MARKDOWN_SUFFIX = frozenset({".md"})
 
 # ZIP 展開・バッチ変換の上限（zip bomb 対策とリソース保護）
 _MAX_ZIP_ENTRIES = 2000
@@ -78,7 +78,7 @@ def zip_markdowns_to_pdf_archive(zip_bytes: bytes) -> tuple[bytes, list[str], in
 
         md_paths = _collect_markdown_files(extract_dir)
         if not md_paths:
-            return b"", ["ZIP 内に Markdown ファイル（.md など）が見つかりませんでした。"], 0
+            return b"", ["ZIP 内に Markdown ファイル（.md）が見つかりませんでした。"], 0
 
         if len(md_paths) > _MAX_MARKDOWN_FILES:
             raise ZipBundleError(

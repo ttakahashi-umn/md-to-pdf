@@ -21,7 +21,7 @@
 <body>
   <h1>Markdown を PDF に変換</h1>
   <p>
-    <code>.md</code> などの Markdown を送ると 1 件の PDF をダウンロードできます。
+    拡張子 <code>.md</code> のファイルを送ると 1 件の PDF をダウンロードできます。
     <code>.zip</code> を送ると、ZIP を展開してサブフォルダも含めて再帰的に走査し、見つかった Markdown ごとに PDF を生成し、それらをまとめた ZIP（<code>_pdfs.zip</code>）を返します。
     コードフェンスで <code>mermaid</code> と書いた図は PDF 内で描画されます。
   </p>
@@ -37,7 +37,7 @@
   <div class="card">
     <form method="post" action="{{ url_for('convert') }}" enctype="multipart/form-data">
       <label for="file">Markdown または ZIP</label><br/>
-      <input id="file" name="file" type="file" accept=".md,.markdown,.mdown,.mkd,.zip,text/markdown,application/zip" required/>
+      <input id="file" name="file" type="file" accept=".md,.zip,text/markdown,application/zip" required/>
       <div><button type="submit">PDF を生成</button></div>
     </form>
   </div>
